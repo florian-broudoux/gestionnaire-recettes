@@ -1,5 +1,6 @@
 import styles from './App.module.css';
 import Header from './components/Header';
+import RecipeList from './components/RecipeList';
 
 const INITIAL_RECIPES = [
     {
@@ -52,9 +53,11 @@ const INITIAL_RECIPES = [
 
 function App() {
     return (
-        <div className={styles.App}>
-            <Header title="Gestionnaire de recette" />
-            <h2>Première recette : {INITIAL_RECIPES[0].name}</h2>
+        <div className={styles.app}>
+            <Header title="Gestionnaire de recettes" />
+            <main className={styles.main}>
+                <RecipeList recettes={INITIAL_RECIPES} />
+            </main>
         </div>
     );
 }
