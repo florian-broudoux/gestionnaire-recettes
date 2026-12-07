@@ -8,27 +8,26 @@
 
 .filterButton {
     padding: 8px 16px;
-    border: 1px solid #ddd;
+    border: 1px solid #d6d0c2;
     border-radius: 20px;
     background-color: white;
-    color: #333;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    color: #292722;
+    transition: background-color 0.2s ease;
 }
 
 .filterButton:hover {
-    background-color: #f0f0f0;
+    background-color: #f0e8d5;
 }
 
 .filterButton[aria-pressed='true'] {
-    background-color: #de8124;
-    color: black;
-    border-color: #333;
+    background-color: #805c16;
+    color: white;
+    border-color: #805c16;
 }
 
 .counter {
     width: 100%;
     margin: 4px 0 0;
-    color: #777;
+    color: #625e54;
     font-size: 0.9rem;
 }

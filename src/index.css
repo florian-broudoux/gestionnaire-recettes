@@ -8,8 +8,8 @@ body {
     margin: 0;
     font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.5;
-    color: #1f2937;
-    background-color: #f5f7fb;
+    color: #292722;
+    background-color: #f7f5ef;
 }
 
 button,
@@ -24,6 +24,6 @@ button {
 }
 
 :focus-visible {
-    outline: 3px solid #de8124;
+    outline: 3px solid #a87516;
     outline-offset: 3px;
 }

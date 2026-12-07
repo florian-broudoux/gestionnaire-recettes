@@ -1,9 +1,9 @@
 .header {
     padding: 2rem 1.5rem;
     border-radius: 12px;
-    color: black;
+    color: #292722;
     text-align: center;
-    background: linear-gradient(135deg, #de8124, #e1da1f);
+    background: linear-gradient(135deg, #e8d5a5, #c49a43);
 }
 
 .title {
@@ -12,6 +12,7 @@
 }
 
 .subtitle {
+    margin: 0;
     font-size: 1.1rem;
     font-style: italic;
 }
