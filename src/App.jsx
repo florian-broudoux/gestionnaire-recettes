@@ -4,6 +4,7 @@ import Header from './components/Header';
 import RecipeList from './components/RecipeList';
 import FilterBar from './components/FilterBar';
 import RecipeDetail from './components/RecipeDetail';
+import RecipeForm from './components/RecipeForm';
 
 const INITIAL_RECIPES = [
     {
@@ -76,12 +77,25 @@ function App() {
 
     const selectedRecipe = recipes.find((recipe) => recipe.id === selectedId);
 
+    function handleAdd(newRecipe) {
+        const recipe = {
+            id: Date.now(),
+            ...newRecipe,
+        };
+
+        setRecipes((prevRecipes) => [recipe, ...prevRecipes]);
+    }
+
     return (
         <div className={styles.app}>
             <Header title="Gestionnaire de recettes" />
             <main className={styles.main}>
                 {selectedRecipe ? (
-                    <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedId(null)} />
+                    <RecipeDetail
+                        recipe={selectedRecipe}
+                        onBack={() => setSelectedId(null)}
+                        onDelete={handleDelete}
+                    />
                 ) : (
                     <>
                         <FilterBar
@@ -91,6 +105,7 @@ function App() {
                             total={recipes.length}
                             visible={visiblCategory.length}
                         />
+                        <RecipeForm onAdd={handleAdd} />
 
                         <RecipeList
                             recettes={visiblCategory}

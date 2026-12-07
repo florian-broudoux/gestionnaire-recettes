@@ -1,6 +1,6 @@
 import styles from './RecipeDetail.module.css';
 
-function RecipeDetail({ recipe, onBack }) {
+function RecipeDetail({ recipe, onBack, onDelete }) {
     return (
         <div className={styles.detail}>
             <button className={styles.backButton} onClick={onBack}>
@@ -25,6 +25,14 @@ function RecipeDetail({ recipe, onBack }) {
                     <li key={index}>{step}</li>
                 ))}
             </ol>
+            <button
+                type="button"
+                className={styles.deleteButton}
+                onClick={() => onDelete(recipe.id)}
+                aria-label={`Supprimer la recette « ${recipe.name} »`}
+            >
+                Supprimer la recette
+            </button>
         </div>
     );
 }
