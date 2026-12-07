@@ -1,3 +1,6 @@
+import styles from './App.module.css';
+import Header from './components/Header';
+
 const INITIAL_RECIPES = [
     {
         id: 1,
@@ -48,7 +51,12 @@ const INITIAL_RECIPES = [
 ];
 
 function App() {
-    return <h1>Première recette : {INITIAL_RECIPES[0].name}</h1>;
+    return (
+        <div className={styles.App}>
+            <Header title="Gestionnaire de recette" />
+            <h2>Première recette : {INITIAL_RECIPES[0].name}</h2>
+        </div>
+    );
 }
 
 export default App;

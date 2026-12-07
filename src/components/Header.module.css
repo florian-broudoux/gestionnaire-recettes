@@ -1,0 +1,17 @@
+.header {
+    padding: 2rem 1.5rem;
+    border-radius: 12px;
+    color: black;
+    text-align: center;
+    background: linear-gradient(135deg, #de8124, #e1da1f);
+}
+
+.title {
+    margin: 0 0 0.75rem;
+    font-size: 2rem;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    font-style: italic;
+}
