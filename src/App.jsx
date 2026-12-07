@@ -3,6 +3,7 @@ import styles from './App.module.css';
 import Header from './components/Header';
 import RecipeList from './components/RecipeList';
 import FilterBar from './components/FilterBar';
+import RecipeDetail from './components/RecipeDetail';
 
 const INITIAL_RECIPES = [
     {
@@ -69,18 +70,35 @@ function App() {
         setRecipes((prevRecipes) => prevRecipes.filter((recipe) => recipe.id !== id));
     }
 
+    function handleSelect(id) {
+        setSelectedId(id);
+    }
+
+    const selectedRecipe = recipes.find((recipe) => recipe.id === selectedId);
+
     return (
         <div className={styles.app}>
             <Header title="Gestionnaire de recettes" />
             <main className={styles.main}>
-                <FilterBar
-                    categories={CATEGORIES}
-                    activeCategory={activeCategory}
-                    onCategoryChange={setActiveCategory}
-                    total={recipes.length}
-                    visible={visiblCategory.length}
-                />
-                <RecipeList recettes={visiblCategory} onDelete={handleDelete} />
+                {selectedRecipe ? (
+                    <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedId(null)} />
+                ) : (
+                    <>
+                        <FilterBar
+                            categories={CATEGORIES}
+                            activeCategory={activeCategory}
+                            onCategoryChange={setActiveCategory}
+                            total={recipes.length}
+                            visible={visiblCategory.length}
+                        />
+
+                        <RecipeList
+                            recettes={visiblCategory}
+                            onDelete={handleDelete}
+                            onSelect={handleSelect}
+                        />
+                    </>
+                )}
             </main>
         </div>
     );
