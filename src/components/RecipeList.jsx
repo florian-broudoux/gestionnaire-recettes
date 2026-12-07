@@ -1,7 +1,7 @@
 import RecipeCard from './RecipeCard';
 import styles from './RecipeList.module.css';
 
-function RecipeList({ recettes }) {
+function RecipeList({ recettes, onDelete }) {
     if (recettes.length === 0) {
         return (
             <p className={styles.empty}>
@@ -14,7 +14,7 @@ function RecipeList({ recettes }) {
             <h2 className={styles.title}>Mes recettes</h2>
             <div className={styles.grid}>
                 {recettes.map((recette) => (
-                    <RecipeCard key={recette.id} recette={recette} />
+                    <RecipeCard key={recette.id} recette={recette} onDelete={onDelete} />
                 ))}
             </div>
         </section>

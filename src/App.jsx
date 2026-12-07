@@ -65,6 +65,10 @@ function App() {
             ? recipes
             : recipes.filter((recipe) => recipe.category === activeCategory);
 
+    function handleDelete(id) {
+        setRecipes((prevRecipes) => prevRecipes.filter((recipe) => recipe.id !== id));
+    }
+
     return (
         <div className={styles.app}>
             <Header title="Gestionnaire de recettes" />
@@ -76,7 +80,7 @@ function App() {
                     total={recipes.length}
                     visible={visiblCategory.length}
                 />
-                <RecipeList recettes={visiblCategory} />
+                <RecipeList recettes={visiblCategory} onDelete={handleDelete} />
             </main>
         </div>
     );

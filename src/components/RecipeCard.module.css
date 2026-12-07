@@ -22,3 +22,10 @@
 .ingredients {
     font-size: 0.9rem;
 }
+
+.deleteButton {
+    color: #9a0000;
+    background-color: #ffe2e2;
+    font-weight: 600;
+    border-radius: 4px;
+}

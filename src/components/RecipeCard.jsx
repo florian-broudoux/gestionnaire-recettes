@@ -1,7 +1,7 @@
 import styles from './RecipeCard.module.css';
 
-function RecipeCard({ recette }) {
-    const { name, category, time, ingredients } = recette;
+function RecipeCard({ recette, onDelete }) {
+    const { id, name, category, time, ingredients } = recette;
 
     return (
         <article className={styles.card}>
@@ -12,6 +12,14 @@ function RecipeCard({ recette }) {
             <p className={styles.ingredients}>
                 {ingredients.length} ingrédient{ingredients.length > 1 ? 's' : ''}
             </p>
+            <button
+                type="button"
+                className={styles.deleteButton}
+                onClick={() => onDelete(id)}
+                aria-label={`Supprimer la recette « ${name} »`}
+            >
+                X
+            </button>
         </article>
     );
 }
