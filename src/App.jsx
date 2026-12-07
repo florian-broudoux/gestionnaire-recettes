@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import styles from './App.module.css';
 import Header from './components/Header';
 import RecipeList from './components/RecipeList';
+import FilterBar from './components/FilterBar';
 
 const INITIAL_RECIPES = [
     {
@@ -51,12 +53,30 @@ const INITIAL_RECIPES = [
     },
 ];
 
+const CATEGORIES = ['Toutes', 'Entrée', 'Plat', 'Dessert', 'Boisson'];
+
 function App() {
+    const [recipes, setRecipes] = useState(INITIAL_RECIPES);
+    const [activeCategory, setActiveCategory] = useState('Toutes');
+    const [selectedId, setSelectedId] = useState(null);
+
+    const visiblCategory =
+        activeCategory === 'Toutes'
+            ? recipes
+            : recipes.filter((recipe) => recipe.category === activeCategory);
+
     return (
         <div className={styles.app}>
             <Header title="Gestionnaire de recettes" />
             <main className={styles.main}>
-                <RecipeList recettes={INITIAL_RECIPES} />
+                <FilterBar
+                    categories={CATEGORIES}
+                    activeCategory={activeCategory}
+                    onCategoryChange={setActiveCategory}
+                    total={recipes.length}
+                    visible={visiblCategory.length}
+                />
+                <RecipeList recettes={visiblCategory} />
             </main>
         </div>
     );

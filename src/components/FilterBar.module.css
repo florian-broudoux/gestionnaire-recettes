@@ -1,0 +1,34 @@
+.filterBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.filterButton {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background-color: white;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filterButton:hover {
+    background-color: #f0f0f0;
+}
+
+.filterButton[aria-pressed='true'] {
+    background-color: #de8124;
+    color: black;
+    border-color: #333;
+}
+
+.counter {
+    width: 100%;
+    margin: 4px 0 0;
+    color: #777;
+    font-size: 0.9rem;
+}
