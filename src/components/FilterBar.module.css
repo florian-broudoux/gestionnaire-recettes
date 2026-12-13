@@ -2,32 +2,52 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
 }
 
 .filterButton {
-    padding: 8px 16px;
-    border: 1px solid #d6d0c2;
-    border-radius: 20px;
-    background-color: white;
-    color: #292722;
-    transition: background-color 0.2s ease;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50px;
+    color: var(--color-text);
+    background: #f8f3eb;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
 }
 
 .filterButton:hover {
-    background-color: #f0e8d5;
+    border-color: var(--color-accent);
+    color: var(--color-primary);
+    background: #f2e5d7;
 }
 
 .filterButton[aria-pressed='true'] {
-    background-color: #805c16;
+    border-color: var(--color-primary);
     color: white;
-    border-color: #805c16;
+    background: var(--color-primary);
 }
 
 .counter {
     width: 100%;
-    margin: 4px 0 0;
-    color: #625e54;
-    font-size: 0.9rem;
+    margin: 0.5rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+@media (min-width: 600px) {
+    .filterBar {
+        gap: 0.65rem;
+        padding: 1.25rem;
+    }
+
+    .filterButton {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
 }

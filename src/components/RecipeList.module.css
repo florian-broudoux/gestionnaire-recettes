@@ -1,20 +1,39 @@
 .title {
-    margin: 0 0 1rem;
-    font-size: 1.25rem;
+    margin: 0 0 1.25rem;
+    color: var(--color-text);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.6rem;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: 1fr;
     gap: 1rem;
 }
 
 .empty {
     margin: 0;
-    padding: 2rem;
-    border: 2px dashed #b8a77e;
-    border-radius: 12px;
-    color: #625e54;
+    padding: 2.5rem 1rem;
+    border: 1px dashed #cdb49e;
+    border-radius: 16px;
+    color: var(--color-muted);
     text-align: center;
-    background-color: white;
+    background: var(--color-surface);
+}
+
+@media (min-width: 600px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .title {
+        font-size: 1.8rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }

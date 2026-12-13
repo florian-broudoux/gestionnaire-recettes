@@ -1,3 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    font-family: 'DM Sans', sans-serif;
+    color: #49372d;
+    background: #f6f0e7;
+
+    --color-primary: #a65f43;
+    --color-primary-hover: #874b35;
+    --color-accent: #c77b59;
+
+    --color-background: #f6f0e7;
+    --color-surface: #fffdf9;
+
+    --color-text: #49372d;
+    --color-muted: #88766a;
+
+    --color-border: #e8d8c5;
+    --color-danger: #ad5148;
+
+    --radius: 16px;
+    --shadow: 0 5px 20px rgba(73, 55, 45, 0.06);
+}
+
 *,
 *::before,
 *::after {
@@ -6,10 +30,12 @@
 
 body {
     margin: 0;
-    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.5;
-    color: #292722;
-    background-color: #f7f5ef;
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-background);
 }
 
 button,
@@ -23,7 +49,13 @@ button {
     cursor: pointer;
 }
 
+h1,
+h2,
+h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
 :focus-visible {
-    outline: 3px solid #a87516;
+    outline: 3px solid #d5a28a;
     outline-offset: 3px;
 }
